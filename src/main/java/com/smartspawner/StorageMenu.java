@@ -11,7 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
@@ -87,8 +87,8 @@ public final class StorageMenu extends SpawnerMenu {
     }
 
     @Override
-    protected void onContainerClick(int slot, int button, ClickType type, ServerPlayer player) {
-        if (type != ClickType.PICKUP && type != ClickType.QUICK_MOVE) {
+    protected void onContainerClick(int slot, int button, ContainerInput type, ServerPlayer player) {
+        if (type != ContainerInput.PICKUP && type != ContainerInput.QUICK_MOVE) {
             return;
         }
         if (slot < ITEM_SLOTS) {
@@ -100,7 +100,7 @@ public final class StorageMenu extends SpawnerMenu {
             case SLOT_SORT -> {
                 data.sort();
                 markDirty();
-                player.playNotifySound(SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.6F, 1.2F);
+                level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.6F, 1.2F);
                 player.sendSystemMessage(SmartItems.text("Storage sorted and merged.", ChatFormatting.GREEN), true);
             }
             case SLOT_COLLECT -> collectAll(player);
@@ -109,12 +109,12 @@ public final class StorageMenu extends SpawnerMenu {
         }
     }
 
-    private void clickItemSlot(int slot, int button, ClickType type, ServerPlayer player) {
+    private void clickItemSlot(int slot, int button, ContainerInput type, ServerPlayer player) {
         ItemStack carried = getCarried();
 
         // Something on the cursor: try to deposit it (only drops of this mob type are accepted).
         if (!carried.isEmpty()) {
-            if (type == ClickType.PICKUP) {
+            if (type == ContainerInput.PICKUP) {
                 int amount = button == 1 ? 1 : carried.getCount();
                 depositStack(carried, amount);
             }
@@ -131,7 +131,7 @@ public final class StorageMenu extends SpawnerMenu {
         }
         int shown = slotAmount[slot];
 
-        if (type == ClickType.QUICK_MOVE) {
+        if (type == ContainerInput.QUICK_MOVE) {
             int moved = ItemUtil.insert(player.getInventory(), new ItemStack(item), shown);
             if (moved > 0) {
                 data.remove(id, moved);
@@ -177,7 +177,7 @@ public final class StorageMenu extends SpawnerMenu {
         }
         if (total > 0) {
             markDirty();
-            player.playNotifySound(SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F);
+            level.playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F);
             player.sendSystemMessage(SmartItems.text("Collected " + total + " items.", ChatFormatting.GREEN), true);
         } else {
             player.sendSystemMessage(SmartItems.text("Your inventory is full.", ChatFormatting.RED), true);
