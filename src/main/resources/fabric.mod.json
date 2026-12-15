@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "smartspawner",
+  "version": "${version}",
+  "name": "SmartSpawnerFabric",
+  "description": "Server-side virtual spawners: lag-free mob loot, stacking and vanilla chest GUIs. Works with vanilla and Bedrock (Geyser) clients.",
+  "authors": ["SmartSpawner"],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["com.smartspawner.SmartSpawnerMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
