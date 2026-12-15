@@ -5,13 +5,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -59,12 +59,12 @@ public abstract class SpawnerMenu extends AbstractContainerMenu {
     /** Rebuilds the displayed icons from the spawner state. */
     public abstract void refresh();
 
-    protected abstract void onContainerClick(int slot, int button, ClickType type, ServerPlayer player);
+    protected abstract void onContainerClick(int slot, int button, ContainerInput type, ServerPlayer player);
 
     @Override
-    public void clicked(int slotId, int button, ClickType type, Player player) {
+    public void clicked(int slotId, int button, ContainerInput type, Player player) {
         if (slotId >= 0 && slotId < size) {
-            if (type != ClickType.QUICK_CRAFT && player instanceof ServerPlayer serverPlayer) {
+            if (type != ContainerInput.QUICK_CRAFT && player instanceof ServerPlayer serverPlayer) {
                 onContainerClick(slotId, button, type, serverPlayer);
                 refresh();
                 sendAllDataToRemote();
